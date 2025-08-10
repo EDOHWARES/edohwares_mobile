@@ -8,32 +8,12 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, Send } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
-import { sendMessage } from "@/app/contact-actions"
+import { useForm, ValidationError } from "@formspree/react"
 import { SiWhatsapp } from "react-icons/si"
 
 export default function ContactSection() {
   const { toast } = useToast()
-  const [loading, setLoading] = useState(false)
-
-  async function action(formData: FormData) {
-    setLoading(true)
-    try {
-      await sendMessage(formData)
-      toast({
-        title: "Message sent",
-        description: "Thanks! I’ll get back to you shortly.",
-      })
-    } catch (e) {
-      toast({
-        title: "Something went wrong",
-        description: "Please try again or contact me directly.",
-        variant: "destructive",
-      })
-    } finally {
-      setLoading(false)
-      ;(document.getElementById("contact-form") as HTMLFormElement | null)?.reset()
-    }
-  }
+  const [state, handleSubmit] = useForm("xvgqdbae")
 
   return (
     <section id="contact" className="scroll-mt-28 py-24">
@@ -50,36 +30,42 @@ export default function ContactSection() {
         <Reveal>
           <Card className="border-white/10 bg-black/40 backdrop-blur-xl">
             <CardContent className="p-6">
-              <form id="contact-form" action={action} className="space-y-4">
-                <Input
-                  name="name"
-                  placeholder="Your name"
-                  required
-                  className="border-white/20 bg-white/5 text-white placeholder:text-zinc-400"
-                />
-                <Input
-                  type="email"
-                  name="email"
-                  placeholder="Your email"
-                  required
-                  className="border-white/20 bg-white/5 text-white placeholder:text-zinc-400"
-                />
-                <Textarea
-                  name="message"
-                  placeholder="Tell me about your project..."
-                  required
-                  rows={5}
-                  className="border-white/20 bg-white/5 text-white placeholder:text-zinc-400"
-                />
-                <Button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#8353E2] to-[#276100ce] text-black hover:opacity-90"
-                >
-                  <Send className="mr-2 h-4 w-4" />
-                  {loading ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
+              {state.succeeded ? (
+                <p className="text-center text-green-400">Thanks! I’ll get back to you shortly.</p>
+              ) : (
+                <form id="contact-form" action="https://formspree.io/f/xvgqdbae" method="POST" onSubmit={handleSubmit} className="space-y-4">
+                  <Input
+                    name="name"
+                    placeholder="Your name"
+                    required
+                    className="border-white/20 bg-white/5 text-white placeholder:text-zinc-400"
+                  />
+                  <Input
+                    type="email"
+                    name="email"
+                    placeholder="Your email"
+                    required
+                    className="border-white/20 bg-white/5 text-white placeholder:text-zinc-400"
+                  />
+                  <ValidationError prefix="Email" field="email" errors={state.errors} />
+                  <Textarea
+                    name="message"
+                    placeholder="Tell me about your project..."
+                    required
+                    rows={5}
+                    className="border-white/20 bg-white/5 text-white placeholder:text-zinc-400"
+                  />
+                  <ValidationError prefix="Message" field="message" errors={state.errors} />
+                  <Button
+                    type="submit"
+                    disabled={state.submitting}
+                    className="w-full bg-gradient-to-r from-[#8353E2] to-[#276100ce] text-black hover:opacity-90"
+                  >
+                    <Send className="mr-2 h-4 w-4" />
+                    {state.submitting ? "Sending..." : "Send Message"}
+                  </Button>
+                </form>
+              )}
             </CardContent>
           </Card>
         </Reveal>
