@@ -8,23 +8,27 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Github } from "lucide-react"
 
+import stylish_img from "@/assets/stylish.png";
+
+import type { StaticImageData } from "next/image"
+
 type Project = {
   title: string
   desc: string
   tags: string[]
-  img: string
+  img: string | StaticImageData
   live?: string
   code?: string
 }
 
 const projects: Project[] = [
   {
-    title: "RealWorld React Native App",
+    title: "Stylish Ecommerce React Native App",
     desc: "Mobile CRUD app with authentication and public API integration.",
-    tags: ["React Native", "Expo", "TypeScript", "REST"],
-    img: "/placeholder.svg?height=640&width=1024",
-    live: "#",
-    code: "#",
+    tags: ["React Native", "React Native Reanimated", "Tailwind CSS", "Node.js", "Expo"],
+    img: stylish_img,
+    live: "https://github.com/EDOHWARES/stylish",
+    code: "https://github.com/EDOHWARES/stylish",
   },
   {
     title: "Meteor Chat App",
@@ -86,7 +90,7 @@ export default function ProjectsSection() {
                     alt={p.title}
                     src={p.img || "/placeholder.svg"}
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover object-top transition duration-500 group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 ring-1 ring-white/10" />
                 </div>
