@@ -88,7 +88,7 @@ export default function ContactSection() {
                     <div className="text-sm text-zinc-400">edohemmanuel4real@gmail.com</div>
                   </div>
                 </div>
-                <span className="text-sm text-zinc-400 group-hover:text-white">Open</span>
+                <span className="text-sm text-zinc-400 group-hover:text-white hidden md:flex">Open</span>
               </a>
 
               <a
@@ -106,7 +106,7 @@ export default function ContactSection() {
                     <div className="text-sm text-zinc-400">+234 7048 126 687</div>
                   </div>
                 </div>
-                <span className="text-sm text-zinc-400 group-hover:text-white">Message</span>
+                <span className="text-sm text-zinc-400 group-hover:text-white hidden md:flex">Message</span>
               </a>
             </CardContent>
           </Card>
